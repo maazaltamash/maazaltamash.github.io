@@ -1,111 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth" data-theme="paper" data-font="serif"><head><script>(function(){
-function slug(s){
-  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
-  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
-}
-function findHashTarget(hash){
-  if(!hash||hash==='#')return null;
-  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
-  var dec=raw;
-  try{dec=decodeURIComponent(raw);}catch(e){}
-  var el=document.getElementById(raw)||document.getElementById(dec);
-  if(el)return el;
-  try{
-    if(typeof CSS!=='undefined'&&CSS.escape){
-      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
-         document.querySelector('[name="'+CSS.escape(dec)+'"]');
-    }else{
-      var named=document.getElementsByName(raw);
-      if(named&&named.length>0)return named[0];
-    }
-  }catch(e){}
-  if(el)return el;
-  var targetSlug=slug(dec);
-  if(targetSlug){
-    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
-    for(var i=0;i<headings.length;i++){
-      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
-    }
-  }
-  return null;
-}
-function getInPageHash(a,href){
-  if(href.charAt(0)==='#')return href;
-  try{
-    var u=new URL(href,window.location.href);
-    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
-      return u.hash;
-    }
-  }catch(e){}
-  return null;
-}
-function findAnchor(target){
-  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
-  return el&&typeof el.closest==='function'?el.closest('a'):null;
-}
-function configureAnchor(a){
-  var href=a.getAttribute('href');
-  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
-  if(getInPageHash(a,href)!==null)return;
-  var t=a.getAttribute('target');
-  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
-  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
-}
-function configureAllAnchors(){
-  var anchors=document.querySelectorAll('a[href]');
-  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
-}
-function postOpenLink(rawUrl){
-  if(typeof rawUrl!=='string'||!rawUrl)return false;
-  try{
-    var u=new URL(rawUrl,document.baseURI);
-    if(u.protocol!=='http:'&&u.protocol!=='https:')return false;
-    window.parent.postMessage({'type':'robinCanvasOpenLink','url':u.href},'*');
-    return true;
-  }catch(e){return false;}
-}
-var nativeOpen=window.open;
-window.open=function(url){
-  if(url!==undefined&&url!==null&&postOpenLink(String(url)))return null;
-  return nativeOpen.apply(window,arguments);
-};
-if(document.readyState==='loading'){
-  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
-}else{
-  configureAllAnchors();
-}
-document.addEventListener('click',function(event){
-  var a=findAnchor(event.target);
-  if(a)configureAnchor(a);
-},{capture:true});
-document.addEventListener('click',function(event){
-  if(event.defaultPrevented)return;
-  var a=findAnchor(event.target);
-  if(!a)return;
-  var href=a.getAttribute('href');
-  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
-  var hash=getInPageHash(a,href);
-  if(hash===null){
-    if(postOpenLink(a.href))event.preventDefault();
-    return;
-  }
-  event.preventDefault();
-  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
-  var targetEl=findHashTarget(hash);
-  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
-});
-})();</script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" id="meta-theme-color" content="#F9F8F6">
-  <meta name="description" content="Personal brand, knowledge hub, and digital storefront.">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>Epic Maaz — Personal Brand</title>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="meta-theme-color" content="#F9F8F6" />
+  <meta name="description" content="Personal brand, knowledge hub, and digital storefront." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Personal Brand — Portfolio, Lessons & Store</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -327,4 +232,1787 @@ document.addEventListener('click',function(event){
       padding-bottom: max(1rem, env(safe-area-inset-bottom));
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.left-3{left:0.75rem}.top-0{top:0px}.top-1\/2{top:50%}.z-40{z-index:40}.z-50{z-index:50}.z-\[60\]{z-index:60}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-10{margin-bottom:2.5rem}.mb-3{margin-bottom:0.75rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-1{margin-top:0.25rem}.mt-8{margin-top:2rem}.line-clamp-3{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-16{height:4rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-72{max-height:18rem}.min-h-screen{min-height:100vh}.\!w-28{width:7rem !important}.w-1\.5{width:0.375rem}.w-10{width:2.5rem}.w-16{width:4rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-5xl{max-width:64rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize-y{resize:vertical}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-10{gap:2.5rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-x{border-left-width:1px;border-right-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-black\/10{border-color:rgb(0 0 0 / 0.1)}.border-red-300{--tw-border-opacity:1;border-color:rgb(252 165 165 / var(--tw-border-opacity, 1))}.border-white\/15{border-color:rgb(2
+</head>
+<body class="min-h-screen flex flex-col selection:bg-stone-300/40">
+
+  <!-- Sticky Minimal Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b border-custom" style="background-color: color-mix(in srgb, var(--bg-page) 88%, transparent);">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Mark -->
+      <a href="#top" class="flex items-center gap-2.5 min-w-0 group" aria-label="Home">
+        <span id="nav-monogram" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-semibold tracking-wider border border-custom shrink-0" style="background-color: var(--bg-surface); color: var(--text-primary);">
+          YN
+        </span>
+        <span id="nav-brand-name" class="font-semibold text-sm sm:text-base tracking-tight truncate text-main">Your Brand</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="Primary">
+        <a href="#about" class="px-3 py-2 text-sm text-sub hover:text-main rounded-lg transition-colors">About</a>
+        <a href="#interests" class="px-3 py-2 text-sm text-sub hover:text-main rounded-lg transition-colors">Interests</a>
+        <a href="#teach" class="px-3 py-2 text-sm text-sub hover:text-main rounded-lg transition-colors">Teach</a>
+        <a href="#store" class="px-3 py-2 text-sm text-sub hover:text-main rounded-lg transition-colors">Store</a>
+        <a href="#contact" class="px-3 py-2 text-sm text-sub hover:text-main rounded-lg transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-cycle-theme" type="button" class="w-10 h-10 rounded-lg btn-outline flex items-center justify-center" title="Switch color palette" aria-label="Switch color palette">
+          <i data-lucide="palette" class="w-4 h-4"></i>
+        </button>
+        <button id="btn-open-studio" type="button" class="h-10 px-3.5 rounded-lg btn-primary text-xs sm:text-sm font-medium inline-flex items-center gap-2">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          <span>Studio</span>
+        </button>
+        <button id="btn-mobile-menu" type="button" class="md:hidden w-10 h-10 rounded-lg btn-outline flex items-center justify-center" aria-label="Open menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-custom px-4 py-3 space-y-1" style="background-color: var(--bg-surface);">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-main hover:opacity-80">About</a>
+      <a href="#interests" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-main hover:opacity-80">Interests</a>
+      <a href="#teach" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-main hover:opacity-80">Teach &amp; Lessons</a>
+      <a href="#store" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-main hover:opacity-80">Brand Store</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-main hover:opacity-80">Contact</a>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- Hero Section -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-8 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium accent-badge">
+            <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent);"></span>
+            <span id="hero-status">Independent Creator, Educator &amp; Builder</span>
+          </div>
+
+          <h1 id="hero-headline" class="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.1] text-main">
+            Sharing clear ideas, practical lessons, and thoughtful products.
+          </h1>
+
+          <p id="hero-subheadline" class="text-base sm:text-lg text-sub leading-relaxed max-w-2xl">
+            Welcome to my corner of the internet. I write about what I learn, teach skills step by step, and build useful tools and products designed to last.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#teach" class="h-11 px-5 rounded-lg btn-primary text-sm font-medium inline-flex items-center gap-2">
+              <span>Explore Lessons</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#store" class="h-11 px-5 rounded-lg btn-outline text-sm font-medium inline-flex items-center gap-2">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              <span>View Store</span>
+            </a>
+            <button id="btn-hero-customize" type="button" class="h-11 px-4 rounded-lg text-sm font-medium text-sub hover:text-main inline-flex items-center gap-1.5 transition-colors">
+              <i data-lucide="pen-line" class="w-4 h-4"></i>
+              <span>Edit Profile</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Minimal Profile Card (No fake human portrait; clean monogram or user-uploaded photo) -->
+        <div class="lg:col-span-4">
+          <div class="surface rounded-2xl p-6 space-y-5">
+            <div class="flex items-center gap-4">
+              <div id="hero-avatar-box" class="w-16 h-16 rounded-2xl surface-subtle flex items-center justify-center overflow-hidden shrink-0">
+                <span id="hero-avatar-initials" class="font-display text-2xl font-medium text-main">YN</span>
+                <img id="hero-avatar-img" src="" alt="Profile photo" class="hidden w-full h-full object-cover" />
+              </div>
+              <div class="min-w-0">
+                <h2 id="hero-name" class="font-semibold text-base text-main truncate">Your Name</h2>
+                <p id="hero-role" class="text-xs text-sub truncate">Founder &amp; Educator</p>
+                <p class="text-xs text-muted-custom inline-flex items-center gap-1 mt-1">
+                  <i data-lucide="map-pin" class="w-3 h-3"></i>
+                  <span id="hero-location">Your City, Country</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-custom text-center">
+              <div class="py-1">
+                <div id="stat-lessons" class="text-lg font-semibold text-main">3</div>
+                <div class="text-[11px] text-muted-custom">Lessons</div>
+              </div>
+              <div class="py-1 border-x border-custom">
+                <div id="stat-interests" class="text-lg font-semibold text-main">4</div>
+                <div class="text-[11px] text-muted-custom">Interests</div>
+              </div>
+              <div class="py-1">
+                <div id="stat-products" class="text-lg font-semibold text-main">3</div>
+                <div class="text-[11px] text-muted-custom">Products</div>
+              </div>
+            </div>
+
+            <div id="hero-social-row" class="flex items-center justify-between pt-3 border-t border-custom">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="border-t border-custom py-16 sm:py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-4 space-y-2">
+            <p class="text-xs font-medium uppercase tracking-widest" style="color: var(--accent);">01 / About</p>
+            <h2 class="font-display text-3xl font-medium text-main">Who I am &amp; why I build.</h2>
+          </div>
+
+          <div class="lg:col-span-8 space-y-6">
+            <div id="about-bio" class="space-y-4 text-base text-sub leading-relaxed">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Principles Grid -->
+            <div id="principles-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interests Section -->
+    <section id="interests" class="border-t border-custom py-16 sm:py-20" style="background-color: var(--bg-subtle);">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div class="space-y-2">
+            <p class="text-xs font-medium uppercase tracking-widest" style="color: var(--accent);">02 / Interests</p>
+            <h2 class="font-display text-3xl font-medium text-main">Topics I explore deeply.</h2>
+          </div>
+          <p class="text-sm text-sub max-w-md">
+            The subjects, crafts, and questions that shape my work and teaching.
+          </p>
+        </div>
+
+        <div id="interests-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Teach & Knowledge Hub Section -->
+    <section id="teach" class="border-t border-custom py-16 sm:py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div class="space-y-2">
+            <p class="text-xs font-medium uppercase tracking-widest" style="color: var(--accent);">03 / Teach &amp; Publish</p>
+            <h2 class="font-display text-3xl font-medium text-main">Lessons, guides &amp; notes.</h2>
+            <p class="text-sm text-sub max-w-xl">
+              Structured guides and lessons I publish to help others learn faster. Tap any lesson to read in full, or publish a new one from Studio.
+            </p>
+          </div>
+          <button id="btn-quick-add-lesson" type="button" class="h-10 px-4 rounded-lg btn-outline text-sm font-medium inline-flex items-center gap-2 self-start md:self-auto shrink-0">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Publish Lesson</span>
+          </button>
+        </div>
+
+        <!-- Search & Category Filter Bar -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-8">
+          <div id="lesson-categories" class="flex items-center gap-2 overflow-x-auto pb-1">
+            <!-- Rendered dynamically -->
+          </div>
+          <div class="relative sm:w-64 shrink-0">
+            <i data-lucide="search" class="w-4 h-4 text-muted-custom absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="lesson-search" type="search" placeholder="Search lessons..." class="field-input pl-9" />
+          </div>
+        </div>
+
+        <!-- Lessons Grid -->
+        <div id="lessons-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Future Brand Store Section -->
+    <section id="store" class="border-t border-custom py-16 sm:py-20" style="background-color: var(--bg-subtle);">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div class="space-y-2">
+            <p class="text-xs font-medium uppercase tracking-widest" style="color: var(--accent);">04 / Brand Store</p>
+            <h2 class="font-display text-3xl font-medium text-main">Products &amp; value offerings.</h2>
+            <p class="text-sm text-sub max-w-xl">
+              Digital templates, courses, physical goods, or 1:1 sessions. Connect any payment link (Razorpay, Gumroad, Topmate, UPI/WhatsApp) whenever you are ready to sell.
+            </p>
+          </div>
+          <button id="btn-quick-add-product" type="button" class="h-10 px-4 rounded-lg btn-outline text-sm font-medium inline-flex items-center gap-2 self-start md:self-auto shrink-0" style="background-color: var(--bg-surface);">
+            <i data-lucide="package-plus" class="w-4 h-4"></i>
+            <span>Add Product</span>
+          </button>
+        </div>
+
+        <!-- Store Filter Tabs -->
+        <div id="store-filters" class="flex items-center gap-2 overflow-x-auto pb-2 mb-6">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Products Grid -->
+        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="border-t border-custom py-16 sm:py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-5 space-y-4">
+            <p class="text-xs font-medium uppercase tracking-widest" style="color: var(--accent);">05 / Connect</p>
+            <h2 class="font-display text-3xl font-medium text-main">Start a conversation.</h2>
+            <p class="text-sm text-sub leading-relaxed">
+              Have a question about a lesson, interested in collaborating, or want to inquire about a custom project or product? Send a message directly.
+            </p>
+
+            <div class="pt-4 space-y-3">
+              <div class="flex items-center gap-3 text-sm">
+                <span class="w-9 h-9 rounded-lg surface flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-4 h-4 text-sub"></i>
+                </span>
+                <div class="min-w-0">
+                  <div class="text-xs text-muted-custom">Email</div>
+                  <div id="contact-email-display" class="font-medium text-main truncate">hello@yourbrand.com</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 text-sm">
+                <span class="w-9 h-9 rounded-lg surface flex items-center justify-center shrink-0">
+                  <i data-lucide="globe" class="w-4 h-4 text-sub"></i>
+                </span>
+                <div class="min-w-0">
+                  <div class="text-xs text-muted-custom">Availability</div>
+                  <div id="contact-availability" class="font-medium text-main">Open for collaborations &amp; inquiries</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="surface rounded-2xl p-6 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-name" class="block text-xs font-medium text-sub mb-1.5">Your Name</label>
+                  <input id="contact-name" type="text" required placeholder="Enter your name" class="field-input" />
+                </div>
+                <div>
+                  <label for="contact-sender-email" class="block text-xs font-medium text-sub mb-1.5">Email Address</label>
+                  <input id="contact-sender-email" type="email" required placeholder="you@example.com" class="field-input" />
+                </div>
+              </div>
+              <div>
+                <label for="contact-topic" class="block text-xs font-medium text-sub mb-1.5">Topic</label>
+                <select id="contact-topic" class="field-input">
+                  <option value="General Inquiry">General Inquiry</option>
+                  <option value="Lesson / Teaching Question">Lesson / Teaching Question</option>
+                  <option value="Product / Store Order">Product / Store Order</option>
+                  <option value="Collaboration">Collaboration</option>
+                </select>
+              </div>
+              <div>
+                <label for="contact-message" class="block text-xs font-medium text-sub mb-1.5">Message</label>
+                <textarea id="contact-message" rows="4" required placeholder="Write your message here..." class="field-input resize-y"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span class="text-xs text-muted-custom">Opens your email app or copies cleanly for instant sending.</span>
+                <button type="submit" class="h-11 px-5 rounded-lg btn-primary text-sm font-medium inline-flex items-center gap-2">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Send Message</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-custom py-8 pb-safe">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-custom">
+      <div class="flex items-center gap-2">
+        <span id="footer-copyright">© 2026 Your Brand. All rights reserved.</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button id="btn-footer-host-guide" type="button" class="hover:text-main transition-colors inline-flex items-center gap-1.5">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+          <span>Mobile Hosting Guide</span>
+        </button>
+        <button id="btn-footer-studio" type="button" class="hover:text-main transition-colors inline-flex items-center gap-1.5">
+          <i data-lucide="settings-2" class="w-3.5 h-3.5"></i>
+          <span>Open Studio</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lesson Reader Modal -->
+  <div id="lesson-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs">
+    <div class="surface w-full h-full sm:h-auto sm:max-h-[90vh] sm:max-w-2xl sm:rounded-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-custom flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="reader-category" class="px-2.5 py-0.5 rounded-full text-xs font-medium accent-badge shrink-0">Guide</span>
+          <span id="reader-meta" class="text-xs text-muted-custom truncate">5 min read</span>
+        </div>
+        <button id="btn-close-lesson-modal" type="button" class="w-9 h-9 rounded-lg btn-outline flex items-center justify-center shrink-0" aria-label="Close lesson">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-5 sm:px-8 py-6">
+        <h1 id="reader-title" class="font-display text-2xl sm:text-3xl font-medium text-main leading-tight mb-3"></h1>
+        <p id="reader-summary" class="text-sm sm:text-base text-sub mb-6 pb-6 border-b border-custom"></p>
+        <div id="reader-cover-wrap" class="hidden mb-6 rounded-xl overflow-hidden border border-custom">
+          <img id="reader-cover-img" src="" alt="Lesson cover" class="w-full max-h-72 object-cover" />
+        </div>
+        <article id="reader-body" class="lesson-prose text-sm sm:text-base"></article>
+
+        <div id="reader-resource-box" class="hidden mt-8 p-4 rounded-xl surface-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-sm">
+            <div class="font-medium text-main">Attached Resource</div>
+            <div class="text-xs text-sub">Open external notes, slides, video, or repository.</div>
+          </div>
+          <a id="reader-resource-link" href="#" target="_blank" rel="noopener noreferrer" class="h-10 px-4 rounded-lg btn-primary text-xs font-medium inline-flex items-center justify-center gap-1.5 shrink-0">
+            <span>Open Resource</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-custom flex items-center justify-between gap-3 shrink-0 pb-safe" style="background-color: var(--bg-subtle);">
+        <button id="btn-copy-lesson-link" type="button" class="h-9 px-3.5 rounded-lg btn-outline text-xs font-medium inline-flex items-center gap-1.5" style="background-color: var(--bg-surface);">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          <span>Copy Lesson Text</span>
+        </button>
+        <button id="btn-close-lesson-bottom" type="button" class="h-9 px-4 rounded-lg btn-primary text-xs font-medium">Done Reading</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs">
+    <div class="surface w-full h-full sm:h-auto sm:max-h-[90vh] sm:max-w-xl sm:rounded-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-custom flex items-center justify-between gap-3 shrink-0">
+        <span id="pmodal-type" class="px-2.5 py-0.5 rounded-full text-xs font-medium accent-badge">Digital</span>
+        <button id="btn-close-product-modal" type="button" class="w-9 h-9 rounded-lg btn-outline flex items-center justify-center" aria-label="Close product">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-5 sm:px-7 py-6 space-y-5">
+        <div class="flex items-start justify-between gap-4">
+          <h2 id="pmodal-title" class="font-display text-2xl sm:text-3xl font-medium text-main leading-tight"></h2>
+          <div id="pmodal-price" class="text-xl font-semibold text-main shrink-0"></div>
+        </div>
+        <p id="pmodal-desc" class="text-sm sm:text-base text-sub leading-relaxed"></p>
+
+        <div class="pt-2">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-muted-custom mb-3">What is included</h3>
+          <ul id="pmodal-features" class="space-y-2 text-sm text-main"></ul>
+        </div>
+      </div>
+
+      <div class="px-5 py-4 border-t border-custom flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0 pb-safe" style="background-color: var(--bg-subtle);">
+        <span id="pmodal-status-note" class="text-xs text-sub">Instant delivery or direct inquiry</span>
+        <div class="flex items-center gap-2">
+          <button id="btn-inquire-product" type="button" class="flex-1 sm:flex-none h-10 px-4 rounded-lg btn-outline text-xs font-medium" style="background-color: var(--bg-surface);">Inquire</button>
+          <a id="pmodal-buy-link" href="#contact" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none h-10 px-5 rounded-lg btn-accent text-xs font-medium inline-flex items-center justify-center gap-1.5">
+            <span id="pmodal-buy-label">Get Access</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brand Studio Drawer (Customize, Upload Lessons, Manage Store, Export index.html) -->
+  <div id="studio-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/50 backdrop-blur-xs">
+    <div class="surface w-full sm:max-w-lg h-full flex flex-col overflow-hidden shadow-2xl">
+      <!-- Studio Header -->
+      <div class="px-5 py-4 border-b border-custom flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <h2 class="font-semibold text-base text-main flex items-center gap-2">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4" style="color: var(--accent);"></i>
+            <span>Brand Studio</span>
+          </h2>
+          <p class="text-xs text-muted-custom">Edit your site live, then export index.html for GitHub.</p>
+        </div>
+        <button id="btn-close-studio" type="button" class="w-9 h-9 rounded-lg btn-outline flex items-center justify-center" aria-label="Close studio">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Studio Tabs -->
+      <div class="px-4 py-2.5 border-b border-custom flex items-center gap-1.5 overflow-x-auto shrink-0" style="background-color: var(--bg-subtle);">
+        <button type="button" data-studio-tab="profile" class="studio-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap">Profile</button>
+        <button type="button" data-studio-tab="design" class="studio-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap">Design</button>
+        <button type="button" data-studio-tab="lessons" class="studio-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap">Teach</button>
+        <button type="button" data-studio-tab="store" class="studio-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap">Store</button>
+        <button type="button" data-studio-tab="export" class="studio-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap">Host &amp; Export</button>
+      </div>
+
+      <!-- Studio Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+
+        <!-- TAB 1: PROFILE -->
+        <div id="studio-panel-profile" class="studio-panel space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-sub mb-1">Brand Name (Header)</label>
+              <input id="edit-brand-name" type="text" class="field-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-sub mb-1">Monogram (2 letters)</label>
+              <input id="edit-monogram" type="text" maxlength="3" class="field-input uppercase" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-sub mb-1">Your Name</label>
+              <input id="edit-name" type="text" class="field-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-sub mb-1">Role / Title</label>
+              <input id="edit-role" type="text" class="field-input" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-sub mb-1">Location</label>
+              <input id="edit-location" type="text" class="field-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-sub mb-1">Contact Email</label>
+              <input id="edit-email" type="email" class="field-input" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-sub mb-1">Status Badge</label>
+            <input id="edit-status" type="text" class="field-input" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-sub mb-1">Hero Headline</label>
+            <textarea id="edit-headline" rows="2" class="field-input"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-sub mb-1">Hero Subheadline</label>
+            <textarea id="edit-subheadline" rows="2" class="field-input"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-sub mb-1">About Story (separate paragraphs with a blank line)</label>
+            <textarea id="edit-about" rows="4" class="field-input"></textarea>
+          </div>
+
+          <!-- Profile Photo Upload -->
+          <div class="p-3.5 rounded-xl surface-subtle space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-main">Profile Photo (optional)</span>
+              <button id="btn-remove-avatar" type="button" class="text-xs text-sub hover:text-main underline">Reset to Monogram</button>
+            </div>
+            <input id="edit-avatar-file" type="file" accept="image/*" class="block w-full text-xs text-sub file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-zinc-900 file:text-white" />
+            <p class="text-[11px] text-muted-custom">Compressed automatically in your browser so your single-file site stays fast on mobile.</p>
+          </div>
+
+          <!-- Social URLs -->
+          <div class="space-y-2.5 pt-2 border-t border-custom">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-muted-custom">Social Links (leave blank to hide)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="edit-social-github" type="url" placeholder="https://github.com/username" class="field-input" />
+              <input id="edit-social-x" type="url" placeholder="https://x.com/username" class="field-input" />
+              <input id="edit-social-linkedin" type="url" placeholder="https://linkedin.com/in/username" class="field-input" />
+              <input id="edit-social-youtube" type="url" placeholder="https://youtube.com/@channel" class="field-input" />
+              <input id="edit-social-instagram" type="url" placeholder="https://instagram.com/username" class="field-input" />
+            </div>
+          </div>
+
+          <button id="btn-save-profile" type="button" class="w-full h-11 rounded-lg btn-primary text-sm font-medium">Save Profile Changes</button>
+        </div>
+
+        <!-- TAB 2: DESIGN -->
+        <div id="studio-panel-design" class="studio-panel hidden space-y-5">
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-muted-custom mb-3">Minimal Color Palette</h3>
+            <div class="grid grid-cols-2 gap-3" id="theme-picker-grid">
+              <button type="button" data-pick-theme="paper" class="theme-pick-btn p-3 rounded-xl border border-custom text-left space-y-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-5 h-5 rounded-full border border-black/10" style="background:#F9F8F6;"></span>
+                  <span class="w-5 h-5 rounded-full" style="background:#18181B;"></span>
+                  <span class="w-5 h-5 rounded-full" style="background:#8C5A3C;"></span>
+                </div>
+                <div class="text-xs font-semibold text-main">Warm Paper</div>
+                <div class="text-[11px] text-muted-custom">Editorial alabaster &amp; bronze</div>
+              </button>
+
+              <button type="button" data-pick-theme="swiss" class="theme-pick-btn p-3 rounded-xl border border-custom text-left space-y-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-5 h-5 rounded-full border border-black/10" style="background:#FFFFFF;"></span>
+                  <span class="w-5 h-5 rounded-full" style="background:#111111;"></span>
+                  <span class="w-5 h-5 rounded-full" style="background:#254E41;"></span>
+                </div>
+                <div class="text-xs font-semibold text-main">Swiss Minimal</div>
+                <div class="text-[11px] text-muted-custom">Crisp white &amp; pine green</div>
+              </button>
+
+              <button type="button" data-pick-theme="slate" class="theme-pick-btn p-3 rounded-xl border border-custom text-left space-y-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-5 h-5 rounded-full border border-black/10" style="background:#F4F5F7;"></span>
+                  <span class="w-5 h-5 rounded-full" style="background:#151922;"></span>
+                  <span class="w-5 h-5 rounded-full" style="background:#1E3A5F;"></span>
+                </div>
+                <div class="text-xs font-semibold text-main">Editorial Slate</div>
+                <div class="text-[11px] text-muted-custom">Cool stone &amp; deep navy</div>
+              </button>
+
+              <button type="button" data-pick-theme="charcoal" class="theme-pick-btn p-3 rounded-xl border border-custom text-left space-y-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-5 h-5 rounded-full border border-white/15" style="background:#121315;"></span>
+                  <span class="w-5 h-5 rounded-full" style="background:#F3F4F6;"></span>
+                  <span class="w-5 h-5 rounded-full" style="background:#D4B996;"></span>
+                </div>
+                <div class="text-xs font-semibold text-main">Matte Charcoal</div>
+                <div class="text-[11px] text-muted-custom">Refined dark &amp; warm sand</div>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-muted-custom mb-3">Typography Style</h3>
+            <div class="grid grid-cols-3 gap-2.5">
+              <button type="button" data-pick-font="serif" class="font-pick-btn p-3 rounded-xl border border-custom text-center">
+                <div class="text-lg font-medium text-main" style="font-family:'Newsreader',serif;">Aa</div>
+                <div class="text-[11px] text-sub mt-1">Editorial Serif</div>
+              </button>
+              <button type="button" data-pick-font="sans" class="font-pick-btn p-3 rounded-xl border border-custom text-center">
+                <div class="text-lg font-semibold text-main" style="font-family:'Inter',sans-serif;">Aa</div>
+                <div class="text-[11px] text-sub mt-1">Modern Sans</div>
+              </button>
+              <button type="button" data-pick-font="mono" class="font-pick-btn p-3 rounded-xl border border-custom text-center">
+                <div class="text-lg font-medium text-main" style="font-family:'JetBrains Mono',monospace;">Aa</div>
+                <div class="text-[11px] text-sub mt-1">Technical Mono</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl surface-subtle space-y-2">
+            <label class="flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <div class="text-xs font-semibold text-main">Show "Studio" button in header</div>
+                <div class="text-[11px] text-muted-custom">Turn off before exporting for public visitors (still accessible in footer).</div>
+              </div>
+              <input id="toggle-studio-btn" type="checkbox" checked class="w-4 h-4 accent-zinc-900" />
+            </label>
+          </div>
+        </div>
+
+        <!-- TAB 3: TEACH / LESSONS -->
+        <div id="studio-panel-lessons" class="studio-panel hidden space-y-5">
+          <form id="lesson-editor-form" class="p-4 rounded-xl surface-subtle space-y-3">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-main">Publish New Lesson / Guide</h3>
+            <input id="new-lesson-title" type="text" required placeholder="Lesson title (e.g., How to Think in Systems)" class="field-input" />
+            <div class="grid grid-cols-2 gap-2.5">
+              <input id="new-lesson-category" type="text" required placeholder="Category (e.g., Guide)" class="field-input" />
+              <input id="new-lesson-readtime" type="text" placeholder="Read time (e.g., 6 min)" class="field-input" />
+            </div>
+            <input id="new-lesson-summary" type="text" required placeholder="Short 1-sentence summary" class="field-input" />
+            <textarea id="new-lesson-body" rows="5" required placeholder="Write your lesson content here. Use ## for headings, - for bullet points, > for quotes..." class="field-input"></textarea>
+            <input id="new-lesson-resource" type="url" placeholder="Optional resource link (YouTube, PDF, GitHub)" class="field-input" />
+            <div>
+              <label class="block text-[11px] text-muted-custom mb-1">Optional cover image (from phone)</label>
+              <input id="new-lesson-cover" type="file" accept="image/*" class="block w-full text-xs text-sub" />
+            </div>
+            <button type="submit" class="w-full h-10 rounded-lg btn-primary text-xs font-medium">Publish Lesson</button>
+          </form>
+
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-muted-custom">Published Lessons</h3>
+            <div id="studio-lessons-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: STORE -->
+        <div id="studio-panel-store" class="studio-panel hidden space-y-5">
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl surface-subtle">
+            <span class="text-xs font-medium text-main">Store Currency</span>
+            <select id="edit-currency" class="field-input !w-28 !py-1.5 text-xs">
+              <option value="₹">₹ INR</option>
+              <option value="$">$ USD</option>
+              <option value="€">€ EUR</option>
+              <option value="£">£ GBP</option>
+            </select>
+          </div>
+
+          <form id="product-editor-form" class="p-4 rounded-xl surface-subtle space-y-3">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-main">Add Product / Offer</h3>
+            <input id="new-prod-title" type="text" required placeholder="Product name (e.g., Minimal Focus System)" class="field-input" />
+            <div class="grid grid-cols-3 gap-2">
+              <select id="new-prod-type" class="field-input text-xs">
+                <option value="Digital">Digital</option>
+                <option value="Service">Service</option>
+                <option value="Physical">Physical</option>
+              </select>
+              <input id="new-prod-price" type="text" required placeholder="Price (e.g., 499)" class="field-input" />
+              <select id="new-prod-status" class="field-input text-xs">
+                <option value="Available">Available</option>
+                <option value="Coming Soon">Coming Soon</option>
+              </select>
+            </div>
+            <textarea id="new-prod-desc" rows="2" required placeholder="What value does this product provide?" class="field-input"></textarea>
+            <textarea id="new-prod-features" rows="2" placeholder="Key highlights (one per line)" class="field-input"></textarea>
+            <input id="new-prod-url" type="url" placeholder="Payment / Order URL (Razorpay, Gumroad, WhatsApp, etc.)" class="field-input" />
+            <button type="submit" class="w-full h-10 rounded-lg btn-primary text-xs font-medium">Add to Store</button>
+          </form>
+
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-muted-custom">Your Products</h3>
+            <div id="studio-products-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: EXPORT & MOBILE HOSTING -->
+        <div id="studio-panel-export" class="studio-panel hidden space-y-5">
+          <div class="p-4 rounded-xl surface-subtle space-y-3">
+            <h3 class="text-sm font-semibold text-main">1. Export Your Customized Site</h3>
+            <p class="text-xs text-sub leading-relaxed">
+              This generates a single, complete <code class="font-mono-code">index.html</code> file with all your edits, lessons, products, and theme baked in—ready to upload straight to GitHub from your Android phone.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button id="btn-download-html" type="button" class="h-11 px-4 rounded-lg btn-accent text-xs font-medium inline-flex items-center justify-center gap-2">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Download index.html</span>
+              </button>
+              <button id="btn-copy-html" type="button" class="h-11 px-4 rounded-lg btn-outline text-xs font-medium inline-flex items-center justify-center gap-2" style="background-color: var(--bg-surface);">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span>Copy HTML Code</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-custom space-y-3">
+            <h3 class="text-sm font-semibold text-main">2. Host Free on GitHub (Android Only)</h3>
+            <ol class="space-y-2.5 text-xs text-sub list-decimal pl-4 leading-relaxed">
+              <li>Open <strong>github.com</strong> in Chrome on your Android phone and sign in (or create a free account).</li>
+              <li>Tap <strong>+</strong> &rarr; <strong>New repository</strong>. Name it <code class="font-mono-code">yourusername.github.io</code> (set to <strong>Public</strong>) and tap <strong>Create repository</strong>.</li>
+              <li>Tap <strong>uploading an existing file</strong> (or <strong>Add file &rarr; Upload files</strong>) and select the <code class="font-mono-code">index.html</code> you just downloaded. Tap <strong>Commit changes</strong>.</li>
+              <li>Go to <strong>Settings &rarr; Pages</strong>. Under <em>Branch</em>, choose <strong>main</strong> and <strong>/ (root)</strong>, then tap <strong>Save</strong>.</li>
+              <li>In ~1 minute, your live site is online for free at <code class="font-mono-code">https://yourusername.github.io</code>.</li>
+            </ol>
+          </div>
+
+          <div class="p-4 rounded-xl border border-custom space-y-3">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-muted-custom">Backup &amp; Reset</h3>
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-export-json" type="button" class="h-9 px-3 rounded-lg btn-outline text-xs font-medium">Download JSON Backup</button>
+              <label class="h-9 px-3 rounded-lg btn-outline text-xs font-medium inline-flex items-center cursor-pointer">
+                <span>Import JSON</span>
+                <input id="input-import-json" type="file" accept=".json" class="hidden" />
+              </label>
+              <button id="btn-reset-defaults" type="button" class="h-9 px-3 rounded-lg border border-red-300 text-red-600 text-xs font-medium hover:bg-red-50">Reset Demo Data</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none px-4 w-full max-w-sm flex justify-center">
+    <div id="toast-box" class="hidden px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg border border-custom transition-all" style="background-color: var(--text-primary); color: var(--bg-page);">
+      Saved
+    </div>
+  </div>
+
+  <script>
+    /* __SITE_DATA_START__ */
+    const DEFAULT_SITE_DATA = {
+      theme: "paper",
+      font: "serif",
+      showStudioButton: true,
+      currency: "₹",
+      profile: {
+        brandName: "Your Brand",
+        monogram: "YN",
+        name: "Your Name",
+        role: "Creator, Educator & Builder",
+        location: "Your City, India",
+        email: "hello@yourbrand.com",
+        status: "Independent Creator, Educator & Builder",
+        headline: "Sharing clear ideas, practical lessons, and thoughtful products.",
+        subheadline: "Welcome to my personal space on the web. I document what I learn, teach useful skills without fluff, and craft digital and physical value under my own brand.",
+        aboutParagraphs: [
+          "I believe the best work sits at the intersection of deep curiosity and clear teaching. This site is my independent home—free from algorithms—where I share what I am learning, building, and thinking about.",
+          "Whether you are here to read a structured guide, explore shared interests, or check out future products I am creating, everything here is designed to be calm, practical, and genuinely useful."
+        ],
+        avatarDataUrl: "",
+        socials: {
+          github: "https://github.com",
+          x: "https://x.com",
+          linkedin: "https://linkedin.com",
+          youtube: "",
+          instagram: ""
+        }
+      },
+      principles: [
+        {
+          icon: "compass",
+          title: "Clarity First",
+          desc: "Complex topics broken down into simple, actionable steps anyone can apply."
+        },
+        {
+          icon: "layers",
+          title: "Built to Last",
+          desc: "Minimal tools, clean design, and timeless fundamentals over passing hype."
+        },
+        {
+          icon: "book-open",
+          title: "Learn in Public",
+          desc: "Every lesson published here comes from real practice, experiments, and notes."
+        }
+      ],
+      interests: [
+        {
+          icon: "cpu",
+          title: "Technology & Systems",
+          desc: "Exploring how software, automation, and everyday tools can simplify life and work."
+        },
+        {
+          icon: "pen-tool",
+          title: "Minimal Design",
+          desc: "Studying typography, functional interfaces, and calm visual aesthetics."
+        },
+        {
+          icon: "graduation-cap",
+          title: "Teaching & Writing",
+          desc: "Turning messy research into crisp guides, visual notes, and step-by-step lessons."
+        },
+        {
+          icon: "briefcase",
+          title: "Independent Brands",
+          desc: "Building sustainable digital products and value-driven offerings from scratch."
+        }
+      ],
+      lessons: [
+        {
+          id: "lesson-1",
+          title: "How to Learn Any Complex Skill in 30 Days",
+          category: "Guide",
+          readTime: "5 min read",
+          date: "Dec 2026",
+          summary: "A practical framework for breaking down any new subject into daily 45-minute practice blocks without burning out.",
+          coverDataUrl: "",
+          resourceUrl: "",
+          body: "## Start With Deconstruction\nMost people fail to learn new skills because they try to study everything at once. Instead, break the skill down into the 20% of sub-skills that create 80% of real results.\n\n## The Daily 45-Minute Loop\n- Spend 15 minutes studying one focused concept.\n- Spend 25 minutes building or practicing without looking at the tutorial.\n- Spend 5 minutes writing a short summary in your own words.\n\n> If you cannot explain a concept simply in three sentences, you have found the exact gap to study next.\n\n### Publish Your Notes\nTeaching what you learned today—even as a beginner—cements your understanding and helps the person one step behind you."
+        },
+        {
+          id: "lesson-2",
+          title: "Building a Calm, High-Trust Personal Brand",
+          category: "Strategy",
+          readTime: "4 min read",
+          date: "Dec 2026",
+          summary: "Why a clean, fast website you own beats chasing trends on social media platforms.",
+          coverDataUrl: "",
+          resourceUrl: "",
+          body: "## Own Your Corner of the Web\nSocial media feeds move fast and forget quickly. A personal website acts as your permanent library—organized, searchable, and completely under your control.\n\n## Three Pillars of Trust\n- **Proof of Work**: Show real lessons, projects, and thoughtful writing.\n- **Visual Restraint**: Clean typography and generous whitespace signal professionalism far better than flashy effects.\n- **Direct Connection**: Give readers a clear way to reach you or support your work."
+        },
+        {
+          id: "lesson-3",
+          title: "From Free Lessons to Your First Brand Product",
+          category: "Business",
+          readTime: "6 min read",
+          date: "Dec 2026",
+          summary: "How to turn the questions your audience asks most into a useful digital guide, template, or service.",
+          coverDataUrl: "",
+          resourceUrl: "",
+          body: "## Listen for Repeated Questions\nWhen people consistently ask you the same question after reading your lessons, that is a clear signal of value.\n\n## Start Small and Focused\n- Create a starter kit, checklist, or Notion/PDF template that saves someone 5 hours.\n- Price it fairly and deliver it with a simple payment link (Razorpay, Gumroad, or Topmate).\n- Improve it based on feedback from your first ten customers."
+        }
+      ],
+      products: [
+        {
+          id: "prod-1",
+          title: "Personal Knowledge Starter Kit",
+          type: "Digital",
+          price: "499",
+          status: "Available",
+          description: "A clean set of templates and workflows to organize your notes, learning goals, and weekly projects.",
+          features: [
+            "Minimalist note-taking & project templates",
+            "Step-by-step setup guide for mobile & desktop",
+            "Lifetime updates included"
+          ],
+          buyUrl: ""
+        },
+        {
+          id: "prod-2",
+          title: "1:1 Strategy & Learning Session",
+          type: "Service",
+          price: "1,499",
+          status: "Available",
+          description: "A focused 45-minute call to review your project, learning roadmap, or personal brand direction.",
+          features: [
+            "45-minute live video or audio call",
+            "Written action plan sent within 24 hours",
+            "7-day follow-up check-in via email"
+          ],
+          buyUrl: ""
+        },
+        {
+          id: "prod-3",
+          title: "Signature Brand Collection",
+          type: "Physical",
+          price: "1,299",
+          status: "Coming Soon",
+          description: "Thoughtfully designed everyday essentials under my personal brand. Join the list for early access.",
+          features: [
+            "Limited first-batch release",
+            "Minimalist design & quality materials",
+            "Early access notification via email"
+          ],
+          buyUrl: ""
+        }
+      ]
+    };
+    /* __SITE_DATA_END__ */
+
+    const STORAGE_KEY = "personal_brand_site_data_v1";
+    const THEMES = ["paper", "swiss", "slate", "charcoal"];
+    const THEME_META_COLORS = {
+      paper: "#F9F8F6",
+      swiss: "#FFFFFF",
+      slate: "#F4F5F7",
+      charcoal: "#121315"
+    };
+
+    let siteData = loadSiteData();
+    let activeLessonCategory = "All";
+    let lessonSearchQuery = "";
+    let activeStoreFilter = "All";
+    let activeStudioTab = "profile";
+    let currentReaderLesson = null;
+    let currentModalProduct = null;
+    let pendingLessonCoverDataUrl = "";
+
+    function loadSiteData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return mergeDefaults(parsed);
+        }
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+    }
+
+    function mergeDefaults(parsed) {
+      return {
+        ...DEFAULT_SITE_DATA,
+        ...parsed,
+        profile: {
+          ...DEFAULT_SITE_DATA.profile,
+          ...(parsed.profile || {}),
+          socials: {
+            ...DEFAULT_SITE_DATA.profile.socials,
+            ...((parsed.profile && parsed.profile.socials) || {})
+          }
+        },
+        principles: Array.isArray(parsed.principles) ? parsed.principles : DEFAULT_SITE_DATA.principles,
+        interests: Array.isArray(parsed.interests) ? parsed.interests : DEFAULT_SITE_DATA.interests,
+        lessons: Array.isArray(parsed.lessons) ? parsed.lessons : DEFAULT_SITE_DATA.lessons,
+        products: Array.isArray(parsed.products) ? parsed.products : DEFAULT_SITE_DATA.products
+      };
+    }
+
+    function saveSiteData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+      } catch (e) {
+        // Ignore quota or sandbox storage errors
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 2600);
+    }
+
+    function applyThemeAndFont() {
+      const theme = THEMES.includes(siteData.theme) ? siteData.theme : "paper";
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.setAttribute("data-font", siteData.font || "serif");
+      const metaColor = document.getElementById("meta-theme-color");
+      if (metaColor) metaColor.setAttribute("content", THEME_META_COLORS[theme] || "#F9F8F6");
+
+      // Highlight active pickers in Studio
+      document.querySelectorAll(".theme-pick-btn").forEach(btn => {
+        const active = btn.getAttribute("data-pick-theme") === theme;
+        btn.style.borderColor = active ? "var(--accent)" : "var(--border-color)";
+        btn.style.backgroundColor = active ? "var(--accent-soft)" : "var(--bg-surface)";
+      });
+      document.querySelectorAll(".font-pick-btn").forEach(btn => {
+        const active = btn.getAttribute("data-pick-font") === (siteData.font || "serif");
+        btn.style.borderColor = active ? "var(--accent)" : "var(--border-color)";
+        btn.style.backgroundColor = active ? "var(--accent-soft)" : "var(--bg-surface)";
+      });
+    }
+
+    function renderProfile() {
+      const p = siteData.profile;
+      document.title = `${p.brandName || p.name} — Personal Brand`;
+      document.getElementById("nav-monogram").textContent = (p.monogram || "YN").toUpperCase();
+      document.getElementById("nav-brand-name").textContent = p.brandName || "Your Brand";
+      document.getElementById("hero-status").textContent = p.status || "";
+      document.getElementById("hero-headline").textContent = p.headline || "";
+      document.getElementById("hero-subheadline").textContent = p.subheadline || "";
+      document.getElementById("hero-name").textContent = p.name || "";
+      document.getElementById("hero-role").textContent = p.role || "";
+      document.getElementById("hero-location").textContent = p.location || "";
+      document.getElementById("contact-email-display").textContent = p.email || "";
+      document.getElementById("footer-copyright").textContent = `© ${new Date().getFullYear()} ${p.brandName || p.name}. All rights reserved.`;
+
+      // Studio button visibility
+      const studioBtn = document.getElementById("btn-open-studio");
+      if (studioBtn) {
+        studioBtn.classList.toggle("hidden", siteData.showStudioButton === false);
+        studioBtn.classList.toggle("inline-flex", siteData.showStudioButton !== false);
+      }
+
+      // Avatar or Monogram
+      const img = document.getElementById("hero-avatar-img");
+      const initials = document.getElementById("hero-avatar-initials");
+      if (p.avatarDataUrl) {
+        img.src = p.avatarDataUrl;
+        img.classList.remove("hidden");
+        initials.classList.add("hidden");
+      } else {
+        img.classList.add("hidden");
+        initials.classList.remove("hidden");
+        initials.textContent = (p.monogram || "YN").toUpperCase();
+      }
+
+      // Stats
+      document.getElementById("stat-lessons").textContent = siteData.lessons.length;
+      document.getElementById("stat-interests").textContent = siteData.interests.length;
+      document.getElementById("stat-products").textContent = siteData.products.length;
+
+      // Socials
+      const socialMap = [
+        { key: "github", icon: "github", label: "GitHub" },
+        { key: "x", icon: "twitter", label: "X" },
+        { key: "linkedin", icon: "linkedin", label: "LinkedIn" },
+        { key: "youtube", icon: "youtube", label: "YouTube" },
+        { key: "instagram", icon: "instagram", label: "Instagram" }
+      ];
+      const socialRow = document.getElementById("hero-social-row");
+      const activeSocials = socialMap.filter(s => p.socials && p.socials[s.key] && p.socials[s.key].trim());
+      if (activeSocials.length === 0) {
+        socialRow.innerHTML = `<span class="text-xs text-muted-custom">Add social links in Studio</span>`;
+      } else {
+        socialRow.innerHTML = `<div class="flex items-center gap-2 flex-wrap">` + activeSocials.map(s => `
+          <a href="${escapeHtml(p.socials[s.key])}" target="_blank" rel="noopener noreferrer" aria-label="${s.label}" title="${s.label}" class="w-9 h-9 rounded-lg btn-outline flex items-center justify-center text-sub hover:text-main">
+            <i data-lucide="${s.icon}" class="w-4 h-4"></i>
+          </a>
+        `).join("") + `</div><a href="#contact" class="text-xs font-medium hover:underline" style="color: var(--accent);">Say hello &rarr;</a>`;
+      }
+
+      // About Bio
+      const bioWrap = document.getElementById("about-bio");
+      const paras = Array.isArray(p.aboutParagraphs) ? p.aboutParagraphs : [];
+      bioWrap.innerHTML = paras.map(text => `<p>${escapeHtml(text)}</p>`).join("");
+
+      // Principles
+      const pGrid = document.getElementById("principles-grid");
+      pGrid.innerHTML = siteData.principles.map(item => `
+        <div class="surface rounded-xl p-4 space-y-2">
+          <div class="w-8 h-8 rounded-lg surface-subtle flex items-center justify-center" style="color: var(--accent);">
+            <i data-lucide="${escapeHtml(item.icon || "circle")}" class="w-4 h-4"></i>
+          </div>
+          <h3 class="font-semibold text-sm text-main">${escapeHtml(item.title)}</h3>
+          <p class="text-xs text-sub leading-relaxed">${escapeHtml(item.desc)}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderInterests() {
+      const grid = document.getElementById("interests-grid");
+      grid.innerHTML = siteData.interests.map(item => `
+        <div class="surface rounded-2xl p-5 space-y-3 card-hover">
+          <div class="w-10 h-10 rounded-xl surface-subtle flex items-center justify-center" style="color: var(--accent);">
+            <i data-lucide="${escapeHtml(item.icon || "sparkles")}" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-base text-main">${escapeHtml(item.title)}</h3>
+          <p class="text-xs sm:text-sm text-sub leading-relaxed">${escapeHtml(item.desc)}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderLessons() {
+      const categories = ["All", ...new Set(siteData.lessons.map(l => l.category).filter(Boolean))];
+      if (!categories.includes(activeLessonCategory)) activeLessonCategory = "All";
+
+      const catWrap = document.getElementById("lesson-categories");
+      catWrap.innerHTML = categories.map(cat => {
+        const isActive = cat === activeLessonCategory;
+        return `<button type="button" data-lesson-cat="${escapeHtml(cat)}" class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-custom whitespace-nowrap transition-colors ${isActive ? "pill-active" : "text-sub hover:text-main"}">${escapeHtml(cat)}</button>`;
+      }).join("");
+
+      const q = lessonSearchQuery.trim().toLowerCase();
+      const filtered = siteData.lessons.filter(l => {
+        const matchCat = activeLessonCategory === "All" || l.category === activeLessonCategory;
+        const matchQ = !q || (l.title + " " + l.summary + " " + l.category).toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById("lessons-grid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full surface rounded-2xl p-8 text-center space-y-2">
+            <p class="text-sm font-medium text-main">No matching lessons found.</p>
+            <p class="text-xs text-muted-custom">Try clearing your search or publish a new lesson in Studio.</p>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = filtered.map(lesson => `
+          <article data-open-lesson="${escapeHtml(lesson.id)}" class="surface rounded-2xl p-5 flex flex-col justify-between gap-4 card-hover cursor-pointer" role="button" tabindex="0">
+            <div class="space-y-3">
+              ${lesson.coverDataUrl ? `<div class="h-36 -mx-5 -mt-5 mb-4 overflow-hidden rounded-t-2xl border-b border-custom"><img src="${lesson.coverDataUrl}" alt="${escapeHtml(lesson.title)}" class="w-full h-full object-cover" /></div>` : ""}
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="px-2.5 py-0.5 rounded-full font-medium accent-badge">${escapeHtml(lesson.category || "Lesson")}</span>
+                <span class="text-muted-custom">${escapeHtml(lesson.readTime || "4 min read")}</span>
+              </div>
+              <h3 class="font-display text-xl font-medium text-main leading-snug">${escapeHtml(lesson.title)}</h3>
+              <p class="text-xs sm:text-sm text-sub leading-relaxed line-clamp-3">${escapeHtml(lesson.summary)}</p>
+            </div>
+            <div class="pt-3 border-t border-custom flex items-center justify-between text-xs">
+              <span class="text-muted-custom">${escapeHtml(lesson.date || "")}</span>
+              <span class="font-medium inline-flex items-center gap-1" style="color: var(--accent);">
+                Read lesson <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      // Studio lessons list
+      const studioList = document.getElementById("studio-lessons-list");
+      if (studioList) {
+        studioList.innerHTML = siteData.lessons.map(l => `
+          <div class="p-3 rounded-xl border border-custom flex items-center justify-between gap-3" style="background-color: var(--bg-page);">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-main truncate">${escapeHtml(l.title)}</div>
+              <div class="text-[11px] text-muted-custom">${escapeHtml(l.category)} · ${escapeHtml(l.readTime)}</div>
+            </div>
+            <button type="button" data-delete-lesson="${escapeHtml(l.id)}" class="w-8 h-8 rounded-lg btn-outline text-red-600 flex items-center justify-center shrink-0" aria-label="Delete lesson">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `).join("") || `<p class="text-xs text-muted-custom">No lessons published yet.</p>`;
+      }
+    }
+
+    function renderStore() {
+      const types = ["All", "Digital", "Service", "Physical"];
+      const filterWrap = document.getElementById("store-filters");
+      filterWrap.innerHTML = types.map(t => {
+        const isActive = t === activeStoreFilter;
+        return `<button type="button" data-store-filter="${t}" class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-custom whitespace-nowrap transition-colors ${isActive ? "pill-active" : "text-sub hover:text-main"}" style="${isActive ? "" : "background-color: var(--bg-surface);"}">${t}</button>`;
+      }).join("");
+
+      const filtered = siteData.products.filter(p => activeStoreFilter === "All" || p.type === activeStoreFilter);
+      const grid = document.getElementById("products-grid");
+      const curr = siteData.currency || "₹";
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full surface rounded-2xl p-8 text-center space-y-2">
+            <p class="text-sm font-medium text-main">No products in this category yet.</p>
+            <p class="text-xs text-muted-custom">Add a product anytime from Brand Studio.</p>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = filtered.map(prod => {
+          const isSoon = prod.status === "Coming Soon";
+          return `
+            <div data-open-product="${escapeHtml(prod.id)}" class="surface rounded-2xl p-5 flex flex-col justify-between gap-5 card-hover cursor-pointer" role="button" tabindex="0">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="px-2.5 py-0.5 rounded-full font-medium surface-subtle text-sub">${escapeHtml(prod.type)}</span>
+                  <span class="font-medium ${isSoon ? "text-muted-custom" : ""}" style="${isSoon ? "" : "color: var(--accent);"}">${escapeHtml(prod.status)}</span>
+                </div>
+                <h3 class="font-display text-xl font-medium text-main leading-snug">${escapeHtml(prod.title)}</h3>
+                <p class="text-xs sm:text-sm text-sub leading-relaxed">${escapeHtml(prod.description)}</p>
+              </div>
+              <div class="pt-4 border-t border-custom flex items-center justify-between">
+                <div class="text-lg font-semibold text-main">${escapeHtml(curr)}${escapeHtml(prod.price)}</div>
+                <span class="text-xs font-medium inline-flex items-center gap-1 text-main">
+                  ${isSoon ? "Details" : "View Offer"} <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Studio products list
+      const studioList = document.getElementById("studio-products-list");
+      if (studioList) {
+        studioList.innerHTML = siteData.products.map(p => `
+          <div class="p-3 rounded-xl border border-custom flex items-center justify-between gap-3" style="background-color: var(--bg-page);">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-main truncate">${escapeHtml(p.title)}</div>
+              <div class="text-[11px] text-muted-custom">${escapeHtml(p.type)} · ${escapeHtml(curr)}${escapeHtml(p.price)} · ${escapeHtml(p.status)}</div>
+            </div>
+            <button type="button" data-delete-product="${escapeHtml(p.id)}" class="w-8 h-8 rounded-lg btn-outline text-red-600 flex items-center justify-center shrink-0" aria-label="Delete product">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `).join("") || `<p class="text-xs text-muted-custom">No products added yet.</p>`;
+      }
+    }
+
+    function formatLessonBody(raw) {
+      const lines = String(raw || "").split("\n");
+      let html = "";
+      let inList = false;
+
+      const formatInline = (text) => {
+        return escapeHtml(text)
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/`(.+?)`/g, "<code>$1</code>");
+      };
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) {
+          if (inList) { html += "</ul>"; inList = false; }
+          continue;
+        }
+        if (trimmed.startsWith("## ")) {
+          if (inList) { html += "</ul>"; inList = false; }
+          html += `<h2>${formatInline(trimmed.slice(3))}</h2>`;
+        } else if (trimmed.startsWith("### ")) {
+          if (inList) { html += "</ul>"; inList = false; }
+          html += `<h3>${formatInline(trimmed.slice(4))}</h3>`;
+        } else if (trimmed.startsWith("> ")) {
+          if (inList) { html += "</ul>"; inList = false; }
+          html += `<blockquote>${formatInline(trimmed.slice(2))}</blockquote>`;
+        } else if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
+          if (!inList) { html += "<ul>"; inList = true; }
+          html += `<li>${formatInline(trimmed.slice(2))}</li>`;
+        } else {
+          if (inList) { html += "</ul>"; inList = false; }
+          html += `<p>${formatInline(trimmed)}</p>`;
+        }
+      }
+      if (inList) html += "</ul>";
+      return html;
+    }
+
+    function openLessonReader(id) {
+      const lesson = siteData.lessons.find(l => l.id === id);
+      if (!lesson) return;
+      currentReaderLesson = lesson;
+      document.getElementById("reader-category").textContent = lesson.category || "Lesson";
+      document.getElementById("reader-meta").textContent = `${lesson.readTime || "4 min read"} · ${lesson.date || ""}`;
+      document.getElementById("reader-title").textContent = lesson.title;
+      document.getElementById("reader-summary").textContent = lesson.summary;
+      document.getElementById("reader-body").innerHTML = formatLessonBody(lesson.body);
+
+      const coverWrap = document.getElementById("reader-cover-wrap");
+      const coverImg = document.getElementById("reader-cover-img");
+      if (lesson.coverDataUrl) {
+        coverImg.src = lesson.coverDataUrl;
+        coverWrap.classList.remove("hidden");
+      } else {
+        coverWrap.classList.add("hidden");
+      }
+
+      const resBox = document.getElementById("reader-resource-box");
+      const resLink = document.getElementById("reader-resource-link");
+      if (lesson.resourceUrl && lesson.resourceUrl.trim()) {
+        resLink.href = lesson.resourceUrl.trim();
+        resBox.classList.remove("hidden");
+      } else {
+        resBox.classList.add("hidden");
+      }
+
+      const modal = document.getElementById("lesson-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      refreshIcons();
+    }
+
+    function closeLessonReader() {
+      const modal = document.getElementById("lesson-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function openProductModal(id) {
+      const prod = siteData.products.find(p => p.id === id);
+      if (!prod) return;
+      currentModalProduct = prod;
+      const curr = siteData.currency || "₹";
+      document.getElementById("pmodal-type").textContent = `${prod.type} · ${prod.status}`;
+      document.getElementById("pmodal-title").textContent = prod.title;
+      document.getElementById("pmodal-price").textContent = `${curr}${prod.price}`;
+      document.getElementById("pmodal-desc").textContent = prod.description;
+
+      const feats = Array.isArray(prod.features) ? prod.features : [];
+      document.getElementById("pmodal-features").innerHTML = feats.map(f => `
+        <li class="flex items-start gap-2.5">
+          <i data-lucide="check" class="w-4 h-4 shrink-0 mt-0.5" style="color: var(--accent);"></i>
+          <span>${escapeHtml(f)}</span>
+        </li>
+      `).join("");
+
+      const buyLink = document.getElementById("pmodal-buy-link");
+      const buyLabel = document.getElementById("pmodal-buy-label");
+      const statusNote = document.getElementById("pmodal-status-note");
+
+      if (prod.status === "Coming Soon") {
+        buyLink.href = "#contact";
+        buyLink.removeAttribute("target");
+        buyLabel.textContent = "Notify Me";
+        statusNote.textContent = "Launching soon — send a quick note for early access.";
+      } else if (prod.buyUrl && prod.buyUrl.trim()) {
+        buyLink.href = prod.buyUrl.trim();
+        buyLink.setAttribute("target", "_blank");
+        buyLabel.textContent = "Buy / Order Now";
+        statusNote.textContent = "Secure external checkout link.";
+      } else {
+        buyLink.href = "#contact";
+        buyLink.removeAttribute("target");
+        buyLabel.textContent = "Request Order";
+        statusNote.textContent = "Add your Razorpay, Gumroad, or WhatsApp link in Studio.";
+      }
+
+      const modal = document.getElementById("product-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      refreshIcons();
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById("product-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function populateStudioForms() {
+      const p = siteData.profile;
+      document.getElementById("edit-brand-name").value = p.brandName || "";
+      document.getElementById("edit-monogram").value = p.monogram || "";
+      document.getElementById("edit-name").value = p.name || "";
+      document.getElementById("edit-role").value = p.role || "";
+      document.getElementById("edit-location").value = p.location || "";
+      document.getElementById("edit-email").value = p.email || "";
+      document.getElementById("edit-status").value = p.status || "";
+      document.getElementById("edit-headline").value = p.headline || "";
+      document.getElementById("edit-subheadline").value = p.subheadline || "";
+      document.getElementById("edit-about").value = (p.aboutParagraphs || []).join("\n\n");
+      document.getElementById("edit-social-github").value = (p.socials && p.socials.github) || "";
+      document.getElementById("edit-social-x").value = (p.socials && p.socials.x) || "";
+      document.getElementById("edit-social-linkedin").value = (p.socials && p.socials.linkedin) || "";
+      document.getElementById("edit-social-youtube").value = (p.socials && p.socials.youtube) || "";
+      document.getElementById("edit-social-instagram").value = (p.socials && p.socials.instagram) || "";
+      document.getElementById("toggle-studio-btn").checked = siteData.showStudioButton !== false;
+      document.getElementById("edit-currency").value = siteData.currency || "₹";
+    }
+
+    function openStudio(tabName = "profile") {
+      populateStudioForms();
+      switchStudioTab(tabName);
+      const drawer = document.getElementById("studio-drawer");
+      drawer.classList.remove("hidden");
+      drawer.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      refreshIcons();
+    }
+
+    function closeStudio() {
+      const drawer = document.getElementById("studio-drawer");
+      drawer.classList.add("hidden");
+      drawer.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function switchStudioTab(tabName) {
+      activeStudioTab = tabName;
+      document.querySelectorAll(".studio-panel").forEach(panel => {
+        panel.classList.toggle("hidden", panel.id !== `studio-panel-${tabName}`);
+      });
+      document.querySelectorAll(".studio-tab-btn").forEach(btn => {
+        const isActive = btn.getAttribute("data-studio-tab") === tabName;
+        btn.style.backgroundColor = isActive ? "var(--text-primary)" : "transparent";
+        btn.style.color = isActive ? "var(--bg-page)" : "var(--text-secondary)";
+      });
+    }
+
+    // Compress uploaded image in browser so single-file HTML stays fast on Android
+    function compressImageFile(file, maxWidth, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function buildExportableHtml() {
+      const serialized = JSON.stringify(siteData, null, 2).replace(/<\/script>/gi, "<\\/script>");
+      const docClone = document.documentElement.cloneNode(true);
+      // Ensure modals/drawers are closed in exported HTML
+      ["lesson-modal", "product-modal", "studio-drawer", "mobile-menu"].forEach(id => {
+        const el = docClone.querySelector("#" + id);
+        if (el) {
+          el.classList.add("hidden");
+          el.classList.remove("flex");
+        }
+      });
+      const bodyEl = docClone.querySelector("body");
+      if (bodyEl) bodyEl.style.overflow = "";
+
+      let html = "<!DOCTYPE html>\n" + docClone.outerHTML;
+      const markerRegex = /\/\* __SITE_DATA_START__ \*\/[\s\S]*?\/\* __SITE_DATA_END__ \*\//;
+      if (markerRegex.test(html)) {
+        html = html.replace(
+          markerRegex,
+          `/* __SITE_DATA_START__ */\n    const DEFAULT_SITE_DATA = ${serialized};\n    /* __SITE_DATA_END__ */`
+        );
+      }
+      return html;
+    }
+
+    function copyTextFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+
+    function legacyCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderAll() {
+      applyThemeAndFont();
+      renderProfile();
+      renderInterests();
+      renderLessons();
+      renderStore();
+      refreshIcons();
+    }
+
+    // Event Wiring
+    function initEvents() {
+      // Mobile menu toggle
+      document.getElementById("btn-mobile-menu").addEventListener("click", () => {
+        document.getElementById("mobile-menu").classList.toggle("hidden");
+      });
+      document.querySelectorAll(".mobile-nav-link").forEach(link => {
+        link.addEventListener("click", () => {
+          document.getElementById("mobile-menu").classList.add("hidden");
+        });
+      });
+
+      // Theme cycle
+      document.getElementById("btn-cycle-theme").addEventListener("click", () => {
+        const idx = THEMES.indexOf(siteData.theme);
+        siteData.theme = THEMES[(idx + 1) % THEMES.length];
+        saveSiteData();
+        applyThemeAndFont();
+        showToast(`Theme: ${siteData.theme.charAt(0).toUpperCase() + siteData.theme.slice(1)}`);
+      });
+
+      // Open Studio triggers
+      document.getElementById("btn-open-studio").addEventListener("click", () => openStudio("profile"));
+      document.getElementById("btn-hero-customize").addEventListener("click", () => openStudio("profile"));
+      document.getElementById("btn-quick-add-lesson").addEventListener("click", () => openStudio("lessons"));
+      document.getElementById("btn-quick-add-product").addEventListener("click", () => openStudio("store"));
+      document.getElementById("btn-footer-studio").addEventListener("click", () => openStudio("profile"));
+      document.getElementById("btn-footer-host-guide").addEventListener("click", () => openStudio("export"));
+      document.getElementById("btn-close-studio").addEventListener("click", closeStudio);
+
+      document.getElementById("studio-drawer").addEventListener("click", (e) => {
+        if (e.target.id === "studio-drawer") closeStudio();
+      });
+
+      // Studio Tabs
+      document.querySelectorAll(".studio-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchStudioTab(btn.getAttribute("data-studio-tab")));
+      });
+
+      // Lesson category filter & open reader (event delegation)
+      document.getElementById("lesson-categories").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-lesson-cat]");
+        if (!btn) return;
+        activeLessonCategory = btn.getAttribute("data-lesson-cat");
+        renderLessons();
+        refreshIcons();
+      });
+
+      document.getElementById("lesson-search").addEventListener("input", (e) => {
+        lessonSearchQuery = e.target.value;
+        renderLessons();
+        refreshIcons();
+      });
+
+      document.getElementById("lessons-grid").addEventListener("click", (e) => {
+        const card = e.target.closest("[data-open-lesson]");
+        if (card) openLessonReader(card.getAttribute("data-open-lesson"));
+      });
+
+      // Store filter & product modal
+      document.getElementById("store-filters").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-store-filter]");
+        if (!btn) return;
+        activeStoreFilter = btn.getAttribute("data-store-filter");
+        renderStore();
+        refreshIcons();
+      });
+
+      document.getElementById("products-grid").addEventListener("click", (e) => {
+        const card = e.target.closest("[data-open-product]");
+        if (card) openProductModal(card.getAttribute("data-open-product"));
+      });
+
+      // Lesson modal controls
+      document.getElementById("btn-close-lesson-modal").addEventListener("click", closeLessonReader);
+      document.getElementById("btn-close-lesson-bottom").addEventListener("click", closeLessonReader);
+      document.getElementById("lesson-modal").addEventListener("click", (e) => {
+        if (e.target.id === "lesson-modal") closeLessonReader();
+      });
+      document.getElementById("btn-copy-lesson-link").addEventListener("click", () => {
+        if (!currentReaderLesson) return;
+        const text = `${currentReaderLesson.title}\n\n${currentReaderLesson.summary}\n\n${currentReaderLesson.body}`;
+        copyTextFallback(text).then(() => showToast("Lesson copied to clipboard"));
+      });
+
+      // Product modal controls
+      document.getElementById("btn-close-product-modal").addEventListener("click", closeProductModal);
+      document.getElementById("product-modal").addEventListener("click", (e) => {
+        if (e.target.id === "product-modal") closeProductModal();
+      });
+      document.getElementById("btn-inquire-product").addEventListener("click", () => {
+        const title = currentModalProduct ? currentModalProduct.title : "Product";
+        closeProductModal();
+        document.getElementById("contact-topic").value = "Product / Store Order";
+        document.getElementById("contact-message").value = `Hi, I would like to inquire about "${title}".`;
+        document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("contact-name").focus();
+      });
+      document.getElementById("pmodal-buy-link").addEventListener("click", () => {
+        const href = document.getElementById("pmodal-buy-link").getAttribute("href");
+        if (href === "#contact") {
+          const title = currentModalProduct ? currentModalProduct.title : "Product";
+          closeProductModal();
+          document.getElementById("contact-topic").value = "Product / Store Order";
+          document.getElementById("contact-message").value = `Hi, please share details or early access for "${title}".`;
+        }
+      });
+
+      // Contact Form
+      document.getElementById("contact-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("contact-name").value.trim();
+        const sender = document.getElementById("contact-sender-email").value.trim();
+        const topic = document.getElementById("contact-topic").value;
+        const msg = document.getElementById("contact-message").value.trim();
+        const targetEmail = siteData.profile.email || "hello@yourbrand.com";
+
+        const subject = encodeURIComponent(`[${topic}] Message from ${name}`);
+        const body = encodeURIComponent(`From: ${name} (${sender})\nTopic: ${topic}\n\n${msg}`);
+        const mailto = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+
+        copyTextFallback(`To: ${targetEmail}\nSubject: [${topic}] Message from ${name}\n\n${msg}`);
+        window.location.href = mailto;
+        showToast("Opening email app & copied message!");
+        e.target.reset();
+      });
+
+      // Studio: Save Profile
+      document.getElementById("btn-save-profile").addEventListener("click", () => {
+        const p = siteData.profile;
+        p.brandName = document.getElementById("edit-brand-name").value.trim() || "Your Brand";
+        p.monogram = document.getElementById("edit-monogram").value.trim().toUpperCase() || "YN";
+        p.name = document.getElementById("edit-name").value.trim() || "Your Name";
+        p.role = document.getElementById("edit-role").value.trim();
+        p.location = document.getElementById("edit-location").value.trim();
+        p.email = document.getElementById("edit-email").value.trim();
+        p.status = document.getElementById("edit-status").value.trim();
+        p.headline = document.getElementById("edit-headline").value.trim();
+        p.subheadline = document.getElementById("edit-subheadline").value.trim();
+        p.aboutParagraphs = document.getElementById("edit-about").value
+          .split(/\n\s*\n/)
+          .map(s => s.trim())
+          .filter(Boolean);
+        p.socials = {
+          github: document.getElementById("edit-social-github").value.trim(),
+          x: document.getElementById("edit-social-x").value.trim(),
+          linkedin: document.getElementById("edit-social-linkedin").value.trim(),
+          youtube: document.getElementById("edit-social-youtube").value.trim(),
+          instagram: document.getElementById("edit-social-instagram").value.trim()
+        };
+        saveSiteData();
+        renderAll();
+        showToast("Profile updated");
+      });
+
+      // Studio: Avatar Upload & Reset
+      document.getElementById("edit-avatar-file").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        compressImageFile(file, 256, 0.82, (dataUrl) => {
+          siteData.profile.avatarDataUrl = dataUrl;
+          saveSiteData();
+          renderProfile();
+          showToast("Profile photo updated");
+        });
+      });
+      document.getElementById("btn-remove-avatar").addEventListener("click", () => {
+        siteData.profile.avatarDataUrl = "";
+        document.getElementById("edit-avatar-file").value = "";
+        saveSiteData();
+        renderProfile();
+        showToast("Reset to monogram");
+      });
+
+      // Studio: Theme & Font Pickers
+      document.querySelectorAll(".theme-pick-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          siteData.theme = btn.getAttribute("data-pick-theme");
+          saveSiteData();
+          applyThemeAndFont();
+          showToast("Color palette applied");
+        });
+      });
+      document.querySelectorAll(".font-pick-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          siteData.font = btn.getAttribute("data-pick-font");
+          saveSiteData();
+          applyThemeAndFont();
+          showToast("Typography updated");
+        });
+      });
+      document.getElementById("toggle-studio-btn").addEventListener("change", (e) => {
+        siteData.showStudioButton = e.target.checked;
+        saveSiteData();
+        renderProfile();
+      });
+
+      // Studio: Lesson Cover Upload & Publish
+      document.getElementById("new-lesson-cover").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) { pendingLessonCoverDataUrl = ""; return; }
+        compressImageFile(file, 900, 0.78, (dataUrl) => {
+          pendingLessonCoverDataUrl = dataUrl;
+          showToast("Cover image attached");
+        });
+      });
+
+      document.getElementById("lesson-editor-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const now = new Date();
+        const monthYear = now.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+        const newLesson = {
+          id: "lesson-" + Date.now(),
+          title: document.getElementById("new-lesson-title").value.trim(),
+          category: document.getElementById("new-lesson-category").value.trim() || "Guide",
+          readTime: document.getElementById("new-lesson-readtime").value.trim() || "4 min read",
+          date: monthYear,
+          summary: document.getElementById("new-lesson-summary").value.trim(),
+          body: document.getElementById("new-lesson-body").value.trim(),
+          resourceUrl: document.getElementById("new-lesson-resource").value.trim(),
+          coverDataUrl: pendingLessonCoverDataUrl
+        };
+        siteData.lessons.unshift(newLesson);
+        pendingLessonCoverDataUrl = "";
+        saveSiteData();
+        renderAll();
+        e.target.reset();
+        showToast("Lesson published!");
+      });
+
+      document.getElementById("studio-lessons-list").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-delete-lesson]");
+        if (!btn) return;
+        const id = btn.getAttribute("data-delete-lesson");
+        siteData.lessons = siteData.lessons.filter(l => l.id !== id);
+        saveSiteData();
+        renderAll();
+        showToast("Lesson removed");
+      });
+
+      // Studio: Currency & Product Add/Delete
+      document.getElementById("edit-currency").addEventListener("change", (e) => {
+        siteData.currency = e.target.value;
+        saveSiteData();
+        renderStore();
+        refreshIcons();
+      });
+
+      document.getElementById("product-editor-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const feats = document.getElementById("new-prod-features").value
+          .split("\n")
+          .map(s => s.trim())
+          .filter(Boolean);
+        const newProd = {
+          id: "prod-" + Date.now(),
+          title: document.getElementById("new-prod-title").value.trim(),
+          type: document.getElementById("new-prod-type").value,
+          price: document.getElementById("new-prod-price").value.trim(),
+          status: document.getElementById("new-prod-status").value,
+          description: document.getElementById("new-prod-desc").value.trim(),
+          features: feats.length ? feats : ["Direct support included"],
+          buyUrl: document.getElementById("new-prod-url").value.trim()
+        };
+        siteData.products.unshift(newProd);
+        saveSiteData();
+        renderAll();
+        e.target.reset();
+        showToast("Product added to store!");
+      });
+
+      document.getElementById("studio-products-list").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-delete-product]");
+        if (!btn) return;
+        const id = btn.getAttribute("data-delete-product");
+        siteData.products = siteData.products.filter(p => p.id !== id);
+        saveSiteData();
+        renderAll();
+        showToast("Product removed");
+      });
+
+      // Studio: Export HTML, Copy HTML, Backup JSON, Reset
+      document.getElementById("btn-download-html").addEventListener("click", () => {
+        const html = buildExportableHtml();
+        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "index.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Downloaded index.html!");
+      });
+
+      document.getElementById("btn-copy-html").addEventListener("click", () => {
+        const html = buildExportableHtml();
+        copyTextFallback(html).then(() => showToast("Full index.html copied!"));
+      });
+
+      document.getElementById("btn-export-json").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "brand-site-backup.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("JSON backup downloaded");
+      });
+
+      document.getElementById("input-import-json").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            siteData = mergeDefaults(parsed);
+            saveSiteData();
+            populateStudioForms();
+            renderAll();
+            showToast("Backup imported!");
+          } catch (err) {
+            showToast("Invalid JSON file");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("btn-reset-defaults").addEventListener("click", () => {
+        siteData = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+        saveSiteData();
+        populateStudioForms();
+        renderAll();
+        showToast("Reset to default template");
+      });
+
+      // Keyboard ESC to close modals/drawers
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeLessonReader();
+          closeProductModal();
+          closeStudio();
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initEvents();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
